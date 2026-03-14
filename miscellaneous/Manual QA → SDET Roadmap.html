@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///Users/koushikragenwar/Downloads/sdet_roadmap_wife_1.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual QA → SDET Roadmap</title>
+<link href="./Manual QA → SDET Roadmap_files/css2" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f9fa;
+  --card: #ffffff;
+  --ink: #1f2328;
+  --ink2: #57606a;
+  --ink3: #8c959f;
+  --border: #d0d7de;
+  --border-light: #eaeef2;
+  --green: #1a7f37;
+  --green-bg: #dafbe1;
+  --green-bd: #aef0bc;
+  --blue: #0550ae;
+  --blue-bg: #ddf4ff;
+  --blue-bd: #add7f5;
+  --orange: #bc4c00;
+  --orange-bg: #fff1e5;
+  --orange-bd: #ffd8b5;
+  --red: #a40e26;
+  --red-bg: #ffebe9;
+  --red-bd: #ffc1c0;
+  --purple: #6e40c9;
+  --purple-bg: #fbefff;
+  --purple-bd: #e2c5f8;
+  --yellow: #7d4e00;
+  --yellow-bg: #fff8c5;
+  --yellow-bd: #fad961;
+  --pink: #9a0f5c;
+  --pink-bg: #ffeef8;
+  --pink-bd: #f5c6e0;
+  --accent: #0969da;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* HEADER */
+.header { background: var(--card); border-bottom: 1px solid var(--border); padding: 20px 24px; }
+.header-inner { max-width: 960px; margin: 0 auto; }
+.header-eyebrow { font-size: 11px; font-weight: 500; color: var(--ink3); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 5px; }
+.header h1 { font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.header-sub { font-size: 13px; color: var(--ink2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--ink2); background: var(--bg); }
+.chip.green { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); }
+
+/* NAV */
+.nav { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 960px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 13px; font-weight: 500;
+  padding: 12px 16px; border: none; background: none;
+  color: var(--ink2); cursor: pointer; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.nav-btn:hover { color: var(--ink); }
+.nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* MAIN */
+.main { max-width: 960px; margin: 0 auto; padding: 24px 16px 60px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* SECTION HEADER */
+.sec-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.sec-desc { font-size: 13px; color: var(--ink2); margin-bottom: 20px; }
+
+/* PROGRESS */
+.prog-wrap { margin-bottom: 20px; }
+.prog-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink2); margin-bottom: 5px; }
+.prog-track { height: 6px; background: var(--border-light); border-radius: 4px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--pink); border-radius: 4px; transition: width 0.6s ease; }
+
+/* INFO BOX */
+.info-box {
+  border-radius: 8px; padding: 12px 16px; margin-bottom: 20px;
+  font-size: 13px; color: var(--ink); line-height: 1.65;
+  border: 1px solid;
+}
+.info-box strong { font-weight: 600; }
+.info-blue { background: var(--blue-bg); border-color: var(--blue-bd); }
+.info-green { background: var(--green-bg); border-color: var(--green-bd); }
+.info-pink { background: var(--pink-bg); border-color: var(--pink-bd); }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 20px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.stat-val { font-size: 22px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.stat-lbl { font-size: 11px; color: var(--ink3); }
+
+/* SCHEDULE */
+.day-block { margin-bottom: 28px; }
+.day-label {
+  font-size: 11px; font-weight: 700; color: var(--ink3);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.day-label::after { content:''; flex:1; height:1px; background:var(--border-light); }
+.rows { display: flex; flex-direction: column; gap: 5px; }
+.row { display: grid; grid-template-columns: 54px 1fr; gap: 0 12px; }
+.row-time { font-size: 11px; font-weight: 500; color: var(--ink3); text-align: right; padding-top: 11px; line-height: 1.3; }
+.row-time small { display:block; font-size:10px; }
+.row-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 3px solid var(--border); border-radius: 6px;
+  padding: 10px 13px; transition: box-shadow 0.15s;
+}
+.row-card:hover { box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+.row-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.row-detail { font-size: 12px; color: var(--ink2); line-height: 1.65; }
+.row-detail b { font-weight: 600; color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tag { font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 4px; border: 1px solid; }
+.chk { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+.chk input { accent-color: var(--pink); width:14px; height:14px; cursor:pointer; flex-shrink:0; }
+.chk label { font-size: 12px; color: var(--ink2); cursor: pointer; }
+
+/* card variants */
+.c-study  { border-left-color: var(--pink); }
+.c-study .tag  { background:var(--pink-bg); border-color:var(--pink-bd); color:var(--pink); }
+.c-python { border-left-color: var(--blue); }
+.c-python .tag { background:var(--blue-bg); border-color:var(--blue-bd); color:var(--blue); }
+.c-api    { border-left-color: var(--orange); }
+.c-api .tag   { background:var(--orange-bg); border-color:var(--orange-bd); color:var(--orange); }
+.c-qa     { border-left-color: var(--green); }
+.c-qa .tag    { background:var(--green-bg); border-color:var(--green-bd); color:var(--green); }
+.c-apply  { border-left-color: var(--yellow); }
+.c-apply .tag { background:var(--yellow-bg); border-color:var(--yellow-bd); color:var(--yellow); }
+.c-mock   { border-left-color: var(--red); }
+.c-mock .tag  { background:var(--red-bg); border-color:var(--red-bd); color:var(--red); }
+.c-fixed  { border-left-color: var(--border); background: #fafafa; }
+.c-fixed .row-name { color: var(--ink2); font-weight:500; }
+
+/* PHASE ROADMAP */
+.phase-timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 24px; }
+.phase-row {
+  display: grid; grid-template-columns: 100px 1fr;
+  gap: 0 20px; position: relative;
+}
+.phase-row::before {
+  content: '';
+  position: absolute;
+  left: 112px;
+  top: 28px; bottom: -1px;
+  width: 2px;
+  background: var(--border-light);
+}
+.phase-row:last-child::before { display: none; }
+.phase-left { text-align: right; padding-top: 14px; }
+.phase-month {
+  font-size: 11px; font-weight: 700; color: var(--ink3);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px;
+}
+.phase-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--card);
+  position: absolute; left: 107px; top: 16px;
+  z-index: 1;
+}
+.phase-dot.active { background: var(--pink); border-color: var(--pink); }
+.phase-dot.done { background: var(--green); border-color: var(--green); }
+.phase-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px; margin-bottom: 10px;
+}
+.phase-card.now { border-color: var(--pink); }
+.phase-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.phase-sub { font-size: 12px; color: var(--pink); font-weight: 600; margin-bottom: 8px; }
+.phase-items { list-style: none; }
+.phase-items li {
+  font-size: 12px; color: var(--ink2); line-height: 1.8;
+  padding-left: 14px; position: relative;
+}
+.phase-items li::before { content:'›'; position:absolute; left:0; color:var(--ink3); font-size:13px; }
+.phase-items li b { font-weight: 600; color: var(--ink); }
+.phase-badge {
+  display: inline-block; font-size: 11px; font-weight: 500;
+  padding: 2px 9px; border-radius: 20px; border: 1px solid; margin-top: 8px;
+}
+
+/* Q&A CARDS */
+.qa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 12px; }
+.qa-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.qa-head {
+  padding: 10px 14px 9px; border-bottom: 1px solid var(--border-light);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.qa-title { font-size: 13px; font-weight: 600; }
+.qa-badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; border: 1px solid; white-space: nowrap; flex-shrink:0; }
+.qa-body { padding: 10px 14px 12px; }
+.qa-list { list-style: none; }
+.qa-list li {
+  font-size: 12px; color: var(--ink2); line-height: 1.8;
+  padding-left: 14px; position: relative;
+}
+.qa-list li::before { content:'–'; position:absolute; left:0; color:var(--ink3); }
+
+/* PYTHON TRACK */
+.py-week { margin-bottom: 22px; }
+.py-week-title {
+  font-size: 11px; font-weight: 700; color: var(--ink3);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
+}
+.py-week-title::after { content:''; flex:1; height:1px; background:var(--border-light); }
+.py-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 8px; }
+.py-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+  padding: 10px 13px;
+}
+.py-topic-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.py-topic-detail { font-size: 12px; color: var(--ink2); line-height: 1.65; }
+.py-topic-detail b { font-weight: 600; color: var(--ink); }
+
+/* TOOLS */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 10px; margin-bottom: 20px; }
+.tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+.tool-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink3); margin-bottom: 4px; }
+.tool-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.tool-note { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+.tool-badge { display:inline-block; font-size:10px; font-weight:600; padding: 1px 7px; border-radius:10px; border:1px solid; margin-top:5px; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border); padding: 14px 24px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--ink3);
+  max-width: 960px; margin: 0 auto;
+}
+
+@media(max-width:600px){
+  .row { grid-template-columns: 46px 1fr; gap: 0 8px; }
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .phase-row { grid-template-columns: 72px 1fr; gap: 0 14px; }
+  .phase-row::before { left: 78px; }
+  .phase-dot { left: 73px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <p class="header-eyebrow">Manual QA (3–5 yrs) → SDET / Automation QA</p>
+    <h1>Career Switch Roadmap</h1>
+    <p class="header-sub">A practical, zero-programming-assumed plan to go from Manual QA to Automation SDET. Built around her daily schedule — cooking, office 12:30–9:30 PM, and real study time.</p>
+    <div class="chips">
+      <span class="chip green">Knows: Test case writing</span>
+      <span class="chip green">Knows: JIRA</span>
+      <span class="chip">Learning: Python basics</span>
+      <span class="chip">Learning: Selenium / Playwright</span>
+      <span class="chip">Target: SDET role in 8–10 months</span>
+    </div>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-sec="schedule">Daily Schedule</button>
+    <button class="nav-btn" data-sec="roadmap">6-Month Roadmap</button>
+    <button class="nav-btn" data-sec="python">Python Track</button>
+    <button class="nav-btn" data-sec="selenium">Selenium Q&amp;A</button>
+    <button class="nav-btn" data-sec="api">API Testing Q&amp;A</button>
+    <button class="nav-btn" data-sec="qa">QA Theory Q&amp;A</button>
+    <button class="nav-btn" data-sec="tools">Tools &amp; Resources</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ══ SCHEDULE ══ -->
+<section class="section active" id="sec-schedule">
+  <p class="sec-title">Daily Schedule</p>
+  <p class="sec-desc">Designed around cooking, a 12:30–9:30 PM office shift, and realistic energy levels. Every study minute counts.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val" style="color:var(--pink)">90m</div><div class="stat-lbl">Morning study</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--blue)">45m</div><div class="stat-lbl">Pre-office prep</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--green)">3+</div><div class="stat-lbl">Weekend hours</div></div>
+    <div class="stat"><div class="stat-val" style="color:var(--orange)">8–10</div><div class="stat-lbl">Job apps / week</div></div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-top"><span>Today's checklist</span><span id="pct-lbl">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="info-box info-pink">
+    <strong>Key insight:</strong> Her best study window is 9:30–11:00 AM — after cooking, before getting ready for office. This is when the brain is fresh and the house is quiet. Protect this window every single day. The pre-office 45-minute slot is for lighter tasks — flashcards, job applications, watching short tutorials.
+  </div>
+
+  <!-- WEEKDAYS MON–FRI -->
+  <div class="day-block">
+    <p class="day-label">Monday to Friday — Weekdays</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="row-time">7:00<small>AM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Wake up + cooking (2 hrs)</p>
+          <p class="row-detail">While cooking: listen to a QA/tech podcast — Corey Schafer (Python), Test &amp; Code podcast, or a YouTube tutorial playing on phone</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">9:00<small>AM</small></div>
+        <div class="row-card c-study">
+          <p class="row-name">Main study session — 90 minutes</p>
+          <p class="row-detail">
+            <b>Mon:</b> Python basics — variables, loops, functions, lists (use roadmap Python track)<br>
+            <b>Tue:</b> Selenium — open browser, find element, click, type — hands-on practice<br>
+            <b>Wed:</b> API testing — Postman, REST basics, writing test cases for APIs<br>
+            <b>Thu:</b> Python + Selenium combined — write a small script end to end<br>
+            <b>Fri:</b> QA interview theory + review what was studied this week
+          </p>
+          <div class="tags"><span class="tag">most important session</span><span class="tag">no interruptions</span></div>
+          <div class="chk"><input type="checkbox" id="c1" onchange="save()"><label for="c1">Morning session done</label></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">10:30<small>AM</small></div>
+        <div class="row-card c-apply">
+          <p class="row-name">Job applications + networking — 45 min</p>
+          <p class="row-detail">Apply to <b>2 automation QA jobs</b> on Naukri/LinkedIn. Send 1 connection message to an SDET or recruiter. Review any recruiter replies.</p>
+          <div class="tags"><span class="tag">naukri</span><span class="tag">linkedin</span></div>
+          <div class="chk"><input type="checkbox" id="c2" onchange="save()"><label for="c2">Applied today</label></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">11:15<small>AM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Get ready for office</p>
+          <p class="row-detail">Anki flashcards on phone — 10 QA/automation Q&amp;As while getting ready</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">12:00<small>PM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Commute to office</p>
+          <p class="row-detail">Watch 1 short YouTube tutorial (Selenium, Python, or Postman — 10–15 min) on phone</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">12:30<small>PM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Office — Manual QA work (9 hrs)</p>
+          <p class="row-detail">Perform well — keep the job secure. Try to observe how devs and automation engineers work. Ask your SDET colleagues how they write test scripts. Take mental notes.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">9:30<small>PM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Commute home + dinner + family (2 hrs)</p>
+          <p class="row-detail">This is protected time — no studying. Eat well, rest the eyes. You've already done your main session in the morning.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">11:30<small>PM</small></div>
+        <div class="row-card c-study">
+          <p class="row-name">Optional light review — 20 min (only if not tired)</p>
+          <p class="row-detail">Re-read notes from morning. Watch a 10-min recap video. <b>Do NOT do this if you're exhausted</b> — sleep is more valuable than a tired review session.</p>
+          <div class="tags"><span class="tag">optional</span><span class="tag">low energy ok</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SATURDAY -->
+  <div class="day-block">
+    <p class="day-label">Saturday — Deep study + mock prep</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="row-time">7:00<small>AM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Cooking + morning routine (2 hrs)</p>
+          <p class="row-detail">Listen to Python/QA tutorials while cooking</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">9:00<small>AM</small></div>
+        <div class="row-card c-python">
+          <p class="row-name">Python + Selenium project session</p>
+          <p class="row-detail"><b>2 hours.</b> Build something real — not just follow a tutorial. Example projects:<br>
+          Month 1–2: Script that opens Google, searches a keyword, prints the title<br>
+          Month 3–4: Login automation for a demo website (automationpractice.com)<br>
+          Month 5–6: Full test suite with Pytest — 5 test cases with assertions and reporting</p>
+          <div class="tags"><span class="tag">hands-on</span><span class="tag">build real projects</span></div>
+          <div class="chk"><input type="checkbox" id="c3" onchange="save()"><label for="c3">Project session done</label></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">11:00<small>AM</small></div>
+        <div class="row-card c-apply">
+          <p class="row-name">Job applications blitz</p>
+          <p class="row-detail">Apply to <b>5–6 automation QA positions</b> in one focused sitting. Focus on "Junior Automation QA", "Automation Tester", "QA Engineer" titles — not just SDET.</p>
+          <div class="chk"><input type="checkbox" id="c4" onchange="save()"><label for="c4">5+ jobs applied</label></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">12:00<small>PM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Rest of Saturday — free</p>
+          <p class="row-detail">Family time, household, rest. No guilt — the morning sessions are enough.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SUNDAY -->
+  <div class="day-block">
+    <p class="day-label">Sunday — Review + interview practice</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="row-time">9:00<small>AM</small></div>
+        <div class="row-card c-qa">
+          <p class="row-name">Weekly review — 45 min</p>
+          <p class="row-detail">What did you learn this week? Write 3 things in a notebook. Redo any code you found hard. Count job applications — hit 8+ this week?</p>
+          <div class="chk"><input type="checkbox" id="c5" onchange="save()"><label for="c5">Weekly review done</label></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">10:00<small>AM</small></div>
+        <div class="row-card c-mock">
+          <p class="row-name">Mock interview practice — 60 min</p>
+          <p class="row-detail">Open the QA Theory or Selenium Q&amp;A tab. Pick 10 questions. Say the answers out loud — like you're in a real interview. Record yourself on phone once a month and watch it back.</p>
+          <div class="tags"><span class="tag">say answers aloud</span><span class="tag">builds confidence</span></div>
+          <div class="chk"><input type="checkbox" id="c6" onchange="save()"><label for="c6">Mock practice done</label></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-time">11:00<small>AM</small></div>
+        <div class="row-card c-fixed">
+          <p class="row-name">Rest of Sunday — free</p>
+          <p class="row-detail">Family time. Fully offline from studying. Rest is part of the plan.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══ ROADMAP ══ -->
+<section class="section" id="sec-roadmap">
+  <p class="sec-title">6-Month Roadmap</p>
+  <p class="sec-desc">Step by step from Manual QA to Automation SDET. Each phase builds on the last. No skipping phases.</p>
+
+  <div class="info-box info-pink">
+    <strong>Starting advantage:</strong> She already knows JIRA, test case writing, and the QA process deeply. This is a genuine edge over fresh graduates — she understands WHAT to test. Now she just needs to learn HOW to automate it. That transition typically takes 8–10 months of consistent effort, not 2–3 years.
+  </div>
+
+  <div class="phase-timeline">
+
+    <div class="phase-row">
+      <div class="phase-left"><p class="phase-month">Month 1</p></div>
+      <div class="phase-dot active"></div>
+      <div class="phase-card now">
+        <p class="phase-title">Python Foundations</p>
+        <p class="phase-sub">Start here — no skipping</p>
+        <ul class="phase-items">
+          <li><b>Week 1–2:</b> Variables, data types, print statements, user input, if/else conditions</li>
+          <li><b>Week 3–4:</b> Loops (for/while), lists, dictionaries, functions</li>
+          <li>Use: Automate the Boring Stuff (free) + Python.org beginners guide</li>
+          <li>Practice: Write 1 small script every day — even 10 lines</li>
+          <li>Goal: By end of month, write a function without help</li>
+          <li>Do NOT jump to Selenium yet — Python first is non-negotiable</li>
+        </ul>
+        <span class="phase-badge" style="background:var(--pink-bg);border-color:var(--pink-bd);color:var(--pink)">You are here — start today</span>
+      </div>
+    </div>
+
+    <div class="phase-row">
+      <div class="phase-left"><p class="phase-month">Month 2</p></div>
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <p class="phase-title">Python Intermediate + Selenium Intro</p>
+        <p class="phase-sub">First automation scripts</p>
+        <ul class="phase-items">
+          <li><b>Week 1–2:</b> File handling, exception handling, classes and objects (OOP basics)</li>
+          <li><b>Week 3:</b> Install Selenium, set up Chrome driver, open a website in code for the first time</li>
+          <li><b>Week 4:</b> Click a button, type into a field, read text from a page — all in Python</li>
+          <li>Practice site: automationpractice.pl, the-internet.herokuapp.com</li>
+          <li>Goal: Automate a login form end to end</li>
+          <li>Start applying to jobs with "learning automation" in resume summary</li>
+        </ul>
+        <span class="phase-badge" style="background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)">First automation code</span>
+      </div>
+    </div>
+
+    <div class="phase-row">
+      <div class="phase-left"><p class="phase-month">Month 3</p></div>
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <p class="phase-title">Selenium Depth + Pytest Framework</p>
+        <p class="phase-sub">Build a real test framework</p>
+        <ul class="phase-items">
+          <li>Locators: ID, Name, XPath, CSS Selector — practise all of them</li>
+          <li>Waits: implicit vs explicit — understand why tests fail without them</li>
+          <li>Page Object Model (POM) — learn this design pattern properly</li>
+          <li>Pytest: fixtures, parametrize, conftest.py — structure your tests</li>
+          <li>GitHub: create a repo, push your test framework, write a README</li>
+          <li>Goal: A 5-test Pytest suite on GitHub, usable as a portfolio piece</li>
+          <li>Increase job applications to 8–10 per week</li>
+        </ul>
+        <span class="phase-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Portfolio-ready project</span>
+      </div>
+    </div>
+
+    <div class="phase-row">
+      <div class="phase-left"><p class="phase-month">Month 4</p></div>
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <p class="phase-title">API Testing + Postman + SQL Basics</p>
+        <p class="phase-sub">Round out your automation skills</p>
+        <ul class="phase-items">
+          <li>REST API concepts: GET, POST, PUT, DELETE, status codes, JSON</li>
+          <li>Postman: collections, environment variables, assertions, Newman</li>
+          <li>Python requests library: write automated API tests in Python</li>
+          <li>SQL basics: SELECT, WHERE, JOIN, GROUP BY — most SDET roles ask this</li>
+          <li>Add API testing project to GitHub repo</li>
+          <li>Resume update: add Selenium, Pytest, Postman, Python to skills section</li>
+          <li>Start mock interviews every Sunday</li>
+        </ul>
+        <span class="phase-badge" style="background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)">API + SQL skills added</span>
+      </div>
+    </div>
+
+    <div class="phase-row">
+      <div class="phase-left"><p class="phase-month">Month 5</p></div>
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <p class="phase-title">CI/CD Basics + Interview Prep Sprint</p>
+        <p class="phase-sub">Get interview-ready</p>
+        <ul class="phase-items">
+          <li>GitHub Actions: write a simple workflow that runs your Pytest suite on push</li>
+          <li>Docker basics: understand containers, run your tests inside one</li>
+          <li>Allure or HTML reports: add reporting to your framework</li>
+          <li>Do 2 full mock interviews every week (Sunday + one weekday)</li>
+          <li>Interview prep: practice all Q&amp;As in this app out loud</li>
+          <li>Target 12–15 applications per week — referrals especially</li>
+          <li>LinkedIn: update profile with new skills, set "Open to Work"</li>
+        </ul>
+        <span class="phase-badge" style="background:var(--purple-bg);border-color:var(--purple-bd);color:var(--purple)">Full interview readiness</span>
+      </div>
+    </div>
+
+    <div class="phase-row">
+      <div class="phase-left"><p class="phase-month">Month 6+</p></div>
+      <div class="phase-dot"></div>
+      <div class="phase-card">
+        <p class="phase-title">Active Interviews + Offer Collection</p>
+        <p class="phase-sub">Close the deal</p>
+        <ul class="phase-items">
+          <li>You should be getting interview calls by now — aim for 2–3 per week</li>
+          <li>Each interview = feedback, use it to improve next week's mock</li>
+          <li>Collect 2–3 offers before accepting — creates negotiation leverage</li>
+          <li>Target titles: "Junior Automation QA", "QA Automation Engineer", "SDET I"</li>
+          <li>Expected salary with this profile: ₹8–14 LPA (up from manual QA range)</li>
+          <li>Salary grows to ₹18–25 LPA after 1–2 years in automation role</li>
+          <li>Never resign until you have a signed offer letter with joining date</li>
+        </ul>
+        <span class="phase-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Job switch complete</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="info-box info-blue">
+    <strong>Salary reality check:</strong> Most Manual QA engineers in India earn ₹4–8 LPA at 3–5 years experience. An Automation QA / SDET role at a product company typically starts at ₹8–14 LPA for a first automation role. After 1–2 years in automation, it grows to ₹18–25 LPA. The switch is a significant income upgrade but requires consistent 8–10 month preparation.
+  </div>
+
+</section>
+
+
+<!-- ══ PYTHON TRACK ══ -->
+<section class="section" id="sec-python">
+  <p class="sec-title">Python Track</p>
+  <p class="sec-desc">Zero to automation-ready in 8 weeks. Absolute beginner-friendly. Do these topics in order — no skipping.</p>
+
+  <div class="info-box info-blue">
+    <strong>Golden rule:</strong> Read for 20 minutes, then code for 70 minutes. Watching tutorials without typing code teaches you nothing. Every concept must be typed out in a Python file — even if it's just 5 lines.
+  </div>
+
+  <div class="py-week">
+    <p class="py-week-title">Week 1 — Getting started</p>
+    <div class="py-topics">
+      <div class="py-card">
+        <p class="py-topic-name">Install Python + VS Code</p>
+        <p class="py-topic-detail">Download Python 3 from python.org. Install VS Code. Create your first file: <b>hello.py</b>. Type print("Hello"). Run it. You are now a programmer.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Variables and data types</p>
+        <p class="py-topic-detail">name = "Divya" · age = 30 · is_tester = True · price = 9.99<br>Understand: string, int, float, boolean. Print each one.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">User input + print</p>
+        <p class="py-topic-detail">name = input("What is your name? ")<br>print("Hello, " + name)<br>Practice: ask for name and age, print a greeting.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">If / else conditions</p>
+        <p class="py-topic-detail">if age &gt;= 18: print("Adult")<br>else: print("Minor")<br>Practice: write a login check — if username matches, print "Welcome".</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-week">
+    <p class="py-week-title">Week 2 — Loops and collections</p>
+    <div class="py-topics">
+      <div class="py-card">
+        <p class="py-topic-name">For loops</p>
+        <p class="py-topic-detail">for i in range(5): print(i)<br>Practice: print numbers 1–10, then print every item in a list of test cases.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Lists</p>
+        <p class="py-topic-detail">browsers = ["Chrome", "Firefox", "Edge"]<br>Access by index. Use .append(), .remove(), len(). Practice: store 5 test case names in a list and print each one.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Dictionaries</p>
+        <p class="py-topic-detail">user = {"username": "admin", "password": "123"}<br>Access: user["username"]. Practice: store test data as a dictionary — this is exactly how automation frameworks store credentials.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">While loops</p>
+        <p class="py-topic-detail">count = 0<br>while count &lt; 5: print(count) · count += 1<br>Practice: keep asking for input until the user types "quit".</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-week">
+    <p class="py-week-title">Week 3 — Functions</p>
+    <div class="py-topics">
+      <div class="py-card">
+        <p class="py-topic-name">Writing functions</p>
+        <p class="py-topic-detail">def greet(name): return "Hello, " + name<br>print(greet("Divya"))<br>Practice: write a function that checks if a username is valid (length &gt; 3).</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Parameters and return values</p>
+        <p class="py-topic-detail">Functions can take inputs and return outputs. Practice: write a function that takes a URL and returns True/False if it contains "https".</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Calling functions</p>
+        <p class="py-topic-detail">Split your code into helper functions. Practice: rewrite your login checker from Week 1 using a function called check_login(username, password).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-week">
+    <p class="py-week-title">Week 4 — File handling + exceptions</p>
+    <div class="py-topics">
+      <div class="py-card">
+        <p class="py-topic-name">Reading files</p>
+        <p class="py-topic-detail">with open("data.txt") as f: print(f.read())<br>Practice: store test data in a .txt file and read it in your script — like reading test credentials from a file.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">CSV files</p>
+        <p class="py-topic-detail">import csv — read rows from a CSV file. Practice: read a CSV of usernames and passwords and loop through them. This is exactly how data-driven testing works.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Try / except</p>
+        <p class="py-topic-detail">try: risky_code()<br>except Exception as e: print(e)<br>Practice: wrap your file read in try/except so it prints a friendly error if file not found.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-week">
+    <p class="py-week-title">Week 5–6 — OOP basics (needed for Selenium frameworks)</p>
+    <div class="py-topics">
+      <div class="py-card">
+        <p class="py-topic-name">Classes and objects</p>
+        <p class="py-topic-detail">class LoginPage:<br>&nbsp;&nbsp;def __init__(self, driver): self.driver = driver<br>&nbsp;&nbsp;def login(self, user, pwd): ...<br>This is literally Page Object Model — one class per page.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">__init__ and self</p>
+        <p class="py-topic-detail">__init__ runs when the object is created. self refers to the object itself. Practice: create a class called "TestData" that stores username and password as attributes.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Inheritance</p>
+        <p class="py-topic-detail">class BasePage: has driver setup. class LoginPage(BasePage): inherits driver. Practice: create BasePage with a method to open the browser, and LoginPage that extends it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="py-week">
+    <p class="py-week-title">Week 7–8 — Apply to Selenium (you are ready now)</p>
+    <div class="py-topics">
+      <div class="py-card">
+        <p class="py-topic-name">Install Selenium + ChromeDriver</p>
+        <p class="py-topic-detail">pip install selenium · Download chromedriver matching your Chrome version. Run: driver = webdriver.Chrome() · driver.get("https://google.com"). See the browser open from code.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">First real script</p>
+        <p class="py-topic-detail">Open Google. Find the search box. Type "Selenium Python". Click search. Print the page title. This is your first automated test — screenshot it, you've earned it.</p>
+      </div>
+      <div class="py-card">
+        <p class="py-topic-name">Automate a login</p>
+        <p class="py-topic-detail">Go to the-internet.herokuapp.com/login. Find username and password fields. Type credentials. Click login. Assert "Welcome" text appears. This is a complete test case in code.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══ SELENIUM Q&A ══ -->
+<section class="section" id="sec-selenium">
+  <p class="sec-title">Selenium Q&amp;A</p>
+  <p class="sec-desc">Interview questions specifically for someone transitioning from Manual QA. Say each answer aloud before reading notes.</p>
+
+  <div class="info-box info-blue">
+    <strong>For transition candidates:</strong> Interviewers know you're coming from manual QA. They will ask: "How is automation different from manual testing?" and "Why did you want to switch?" Have these answers polished — they're asked in 90% of junior automation interviews.
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Selenium basics</span><span class="qa-badge" style="background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)">Must know</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What is Selenium? What can and cannot it automate?</li>
+        <li>What are the components of Selenium? (WebDriver, Grid, IDE)</li>
+        <li>What is a WebDriver? How is it different from Selenium 1?</li>
+        <li>What browsers does Selenium support?</li>
+        <li>How do you set up Selenium in Python? What libraries do you import?</li>
+        <li>What is the difference between driver.get() and driver.navigate().to()?</li>
+        <li>How do you close a browser — quit() vs close()?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Locators</span><span class="qa-badge" style="background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)">Always asked</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What are the 8 locator strategies in Selenium?</li>
+        <li>Which locator is most reliable and why? (ID is best when available)</li>
+        <li>When do you use XPath vs CSS Selector?</li>
+        <li>What is absolute XPath vs relative XPath?</li>
+        <li>How do you find an element that has no ID or class?</li>
+        <li>How do you find elements by partial text?</li>
+        <li>What is find_element vs find_elements?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Waits</span><span class="qa-badge" style="background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)">Common failure cause</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>Why do Selenium tests fail intermittently? (timing/sync issues)</li>
+        <li>What is implicit wait? What is its drawback?</li>
+        <li>What is explicit wait? How is WebDriverWait used?</li>
+        <li>What is Fluent wait? When do you use it?</li>
+        <li>Which wait is best practice and why?</li>
+        <li>Why should you NOT use time.sleep() in tests?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Page Object Model</span><span class="qa-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Framework design</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What is Page Object Model? What problem does it solve?</li>
+        <li>How do you structure a POM-based project?</li>
+        <li>Where do locators live in a POM framework?</li>
+        <li>What is the difference between a Page class and a Test class?</li>
+        <li>How do you reuse methods across multiple tests using POM?</li>
+        <li>What is BasePage? Why is it useful?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Handling web elements</span><span class="qa-badge" style="background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)">Practical</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>How do you handle dropdowns? (Select class)</li>
+        <li>How do you handle checkboxes and radio buttons?</li>
+        <li>How do you handle alerts and pop-ups?</li>
+        <li>How do you handle multiple windows or tabs?</li>
+        <li>How do you handle iframes?</li>
+        <li>How do you take a screenshot when a test fails?</li>
+        <li>How do you scroll to an element?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Transition questions</span><span class="qa-badge" style="background:var(--pink-bg);border-color:var(--pink-bd);color:var(--pink)">Asked for switchers</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>"Why do you want to move from manual to automation testing?"</li>
+        <li>"How is your manual QA experience an advantage for automation?"</li>
+        <li>"What types of tests are NOT good candidates for automation?"</li>
+        <li>"How do you decide what to automate first in a new project?"</li>
+        <li>"Walk me through how you would automate a test case you've been doing manually"</li>
+        <li>"Have you written any automation scripts? Tell me about them."</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ API TESTING Q&A ══ -->
+<section class="section" id="sec-api">
+  <p class="sec-title">API Testing Q&amp;A</p>
+  <p class="sec-desc">REST API and Postman questions for junior-to-mid automation roles. Start with the basics — senior questions come later.</p>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">REST basics</span><span class="qa-badge" style="background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)">Must know</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What is an API? What is a REST API?</li>
+        <li>What is the difference between GET, POST, PUT, DELETE?</li>
+        <li>What is a status code? What do 200, 201, 400, 401, 404, 500 mean?</li>
+        <li>What is a request body? What is a response body?</li>
+        <li>What is JSON? Write a simple JSON object for a user.</li>
+        <li>What is the difference between an API endpoint and a URL?</li>
+        <li>What is authentication in APIs? What is a Bearer token?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Postman</span><span class="qa-badge" style="background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)">Tool questions</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What is Postman? What do you use it for in testing?</li>
+        <li>How do you send a POST request with a JSON body in Postman?</li>
+        <li>How do you add headers in Postman?</li>
+        <li>How do you write a test assertion in the Postman Tests tab?</li>
+        <li>What are environment variables in Postman? Why use them?</li>
+        <li>What is a Postman collection? How do you share it with a team?</li>
+        <li>How do you run a collection automatically using Newman?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">API test strategy</span><span class="qa-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">QA thinking</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What do you verify when testing an API? (status, body, headers, time)</li>
+        <li>What are positive and negative test cases for an API?</li>
+        <li>How do you test a login API end to end?</li>
+        <li>What is the difference between API testing and UI testing?</li>
+        <li>Why is API testing faster and more reliable than UI testing?</li>
+        <li>How do you handle an API response that returns a dynamic value like an ID?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Python requests library</span><span class="qa-badge" style="background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)">Code level</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>How do you make a GET request in Python using the requests library?</li>
+        <li>How do you send a POST request with a JSON body in Python?</li>
+        <li>How do you check the status code of a response in Python?</li>
+        <li>How do you extract a field from a JSON response in Python?</li>
+        <li>How do you add a header — like a Bearer token — to a Python request?</li>
+        <li>How do you use Pytest to write an API test that asserts the status is 200?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">SQL basics</span><span class="qa-badge" style="background:var(--purple-bg);border-color:var(--purple-bd);color:var(--purple)">Often asked</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What is SQL? Why does a QA engineer need to know it?</li>
+        <li>Write a SELECT query to get all users from a users table</li>
+        <li>How do you filter results with WHERE clause?</li>
+        <li>What is the difference between WHERE and HAVING?</li>
+        <li>What is a JOIN? What is the difference between INNER and LEFT JOIN?</li>
+        <li>How do you verify that a record was inserted correctly using SQL?</li>
+        <li>Write a query to find duplicate email addresses in a table</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Scenario questions</span><span class="qa-badge" style="background:var(--red-bg);border-color:var(--red-bd);color:var(--red)">Practise aloud</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>"How would you test a registration API that creates a new user?"</li>
+        <li>"The API returns 200 but the data saved in DB is wrong — what do you do?"</li>
+        <li>"How would you verify that deleting a user via API actually removes them?"</li>
+        <li>"How do you test an API that requires a token from another API first?"</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ QA THEORY Q&A ══ -->
+<section class="section" id="sec-qa">
+  <p class="sec-title">QA Theory Q&amp;A</p>
+  <p class="sec-desc">She already knows this well from manual QA experience. Use this tab to polish answers and build interview-ready delivery.</p>
+
+  <div class="info-box info-green">
+    <strong>Her biggest strength:</strong> 3–5 years of manual QA means she knows how to think about quality, edge cases, and test strategy better than most freshers with automation skills. In interviews, she should confidently combine this experience with her new automation knowledge — that combination is rare and valuable.
+  </div>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">STLC &amp; fundamentals</span><span class="qa-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">She knows this</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>Explain STLC phases — include how automation fits into each phase</li>
+        <li>Difference between verification and validation?</li>
+        <li>What is a test plan? What sections does it contain?</li>
+        <li>What is the defect lifecycle? Explain each state with an example.</li>
+        <li>Severity vs priority — give 2 examples where they differ</li>
+        <li>Difference between smoke, sanity, regression, and exploratory testing?</li>
+        <li>What is boundary value analysis vs equivalence partitioning?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Manual vs automation</span><span class="qa-badge" style="background:var(--pink-bg);border-color:var(--pink-bd);color:var(--pink)">Key for switchers</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>What types of testing are best suited for automation?</li>
+        <li>What types should always be done manually? (exploratory, usability)</li>
+        <li>What is the ROI calculation for automating a test case?</li>
+        <li>How do you convince a team to invest in automation?</li>
+        <li>What is the test pyramid? Where do unit, API, and UI tests fit?</li>
+        <li>What is shift-left testing? How does automation enable it?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Test design</span><span class="qa-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">She knows this</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>How do you write a good test case? What fields does it have?</li>
+        <li>What makes a test case automatable?</li>
+        <li>How do you handle test data — static vs dynamic data?</li>
+        <li>What is data-driven testing? How is it different from keyword-driven?</li>
+        <li>How do you test a feature with no requirements document?</li>
+        <li>What is traceability matrix? Have you used it?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Agile QA</span><span class="qa-badge" style="background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue)">Modern teams</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>How does QA work in an Agile/Scrum team?</li>
+        <li>What is a Definition of Done? How does QA contribute to it?</li>
+        <li>How do you estimate testing effort in a sprint?</li>
+        <li>What is a sprint retrospective from a QA perspective?</li>
+        <li>How do you handle testing when developers are still coding in the same sprint?</li>
+        <li>What is continuous testing? How does it relate to CI/CD?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">JIRA + test management</span><span class="qa-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">She knows this</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>How do you log a defect in JIRA? What fields do you fill?</li>
+        <li>What is a JIRA workflow? What states do you use?</li>
+        <li>What is the difference between a Bug and a Task in JIRA?</li>
+        <li>What test management tools have you used? (TestRail, Zephyr, Xray)</li>
+        <li>How do you link test cases to JIRA tickets?</li>
+        <li>How do you generate a test execution report?</li>
+      </ul></div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-head"><span class="qa-title">Scenario questions</span><span class="qa-badge" style="background:var(--red-bg);border-color:var(--red-bd);color:var(--red)">Practise aloud</span></div>
+      <div class="qa-body"><ul class="qa-list">
+        <li>"You joined a project with no automation. What do you automate first?"</li>
+        <li>"PM says no time for testing. What do you do?"</li>
+        <li>"A critical bug slipped to production. Walk me through what happened."</li>
+        <li>"How would you test a search feature on an e-commerce website?"</li>
+        <li>"How do you measure the effectiveness of your test suite?"</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ TOOLS & RESOURCES ══ -->
+<section class="section" id="sec-tools">
+  <p class="sec-title">Tools &amp; Resources</p>
+  <p class="sec-desc">Everything she needs to learn — free and paid options listed. Start with free resources, always.</p>
+
+  <div class="info-box info-pink">
+    <strong>Learning order:</strong> Python → Selenium → Pytest → Postman → SQL → GitHub → GitHub Actions. Do not learn all at once. Master one, then move to the next. One skill done well is worth 5 skills done poorly.
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <p class="tool-cat">Python — Start here</p>
+      <p class="tool-name">Automate the Boring Stuff</p>
+      <p class="tool-note">automatetheboringstuff.com — completely free. Chapters 1–9 cover everything she needs for automation. Best beginner Python resource for testers.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Python — Video</p>
+      <p class="tool-name">Corey Schafer YouTube</p>
+      <p class="tool-note">youtube.com/@coreyms — best Python tutorials on YouTube. Clear, no-fluff, beginner-friendly. Watch Python Basics playlist first.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Selenium</p>
+      <p class="tool-name">Selenium with Python docs</p>
+      <p class="tool-note">selenium-python.readthedocs.io — official documentation. Read: Installation, Navigating, Locating Elements, Waits. Practice on the-internet.herokuapp.com</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Selenium — Practice sites</p>
+      <p class="tool-name">the-internet.herokuapp.com</p>
+      <p class="tool-note">A website built specifically for Selenium practice. Has login, dropdowns, alerts, frames, dynamic content — every element type you need to practise.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Pytest</p>
+      <p class="tool-name">pytest.org + Real Python</p>
+      <p class="tool-note">docs.pytest.org for official docs. realpython.com/pytest-python-testing/ for a beginner-friendly tutorial. Understand fixtures and parametrize before moving on.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">API Testing</p>
+      <p class="tool-name">Postman Learning Center</p>
+      <p class="tool-note">learning.postman.com — free courses. Complete "API Testing Fundamentals" first. Practice on: reqres.in (free API built for testing) and jsonplaceholder.typicode.com</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">SQL</p>
+      <p class="tool-name">SQLZoo + W3Schools SQL</p>
+      <p class="tool-note">sqlzoo.net — interactive SQL practice in the browser, no install needed. w3schools.com/sql — quick reference. Practice: SELECT, WHERE, JOIN, GROUP BY in that order.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">GitHub</p>
+      <p class="tool-name">GitHub.com</p>
+      <p class="tool-note">Create a free account. Push your Selenium project here. A GitHub portfolio is more powerful than a resume — interviewers will look at actual code.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Flashcards</p>
+      <p class="tool-name">Anki (free app)</p>
+      <p class="tool-note">Create a deck with 5 new QA/automation Q&amp;As each week. Review 10 cards daily during commute or getting ready. Best way to retain interview answers long-term.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Jobs</p>
+      <p class="tool-name">Naukri + LinkedIn</p>
+      <p class="tool-note">Search: "Automation QA", "Junior SDET", "QA Automation Engineer". Apply to junior and mid-level roles. Naukri Premium (₹1,500/mo) worth it during active job hunt phase.</p>
+      <span class="tool-badge" style="background:var(--yellow-bg);border-color:var(--yellow-bd);color:var(--yellow)">Free + paid option</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Mock Interviews</p>
+      <p class="tool-name">Pramp.com</p>
+      <p class="tool-note">Free peer mock interviews. Use from month 5 onwards. Exchange: you test them on QA theory, they test you on automation.</p>
+      <span class="tool-badge" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green)">Free</span>
+    </div>
+    <div class="tool-card">
+      <p class="tool-cat">Udemy Course</p>
+      <p class="tool-name">Selenium WebDriver with Python</p>
+      <p class="tool-note">Search "Selenium Python Udemy" — buy during a sale (₹500–800). Courses by Rahul Shetty or Naveen AutomationLabs are highly recommended for Indian learners.</p>
+      <span class="tool-badge" style="background:var(--orange-bg);border-color:var(--orange-bd);color:var(--orange)">₹500–800 on sale</span>
+    </div>
+  </div>
+
+  <div class="info-box info-green" style="margin-top:8px;">
+    <strong>YouTube channels to subscribe to right now:</strong> Corey Schafer (Python) · Naveen AutomationLabs (Selenium, Python for QA) · Rahul Shetty Academy (QA full courses) · TechWithTim (Python projects). Watch 1 video per day during commute — 15 minutes of consistent learning adds up faster than you think.
+  </div>
+
+</section>
+
+</div>
+
+<footer>
+  <span>Manual QA → SDET Career Switch Plan</span>
+  <span>Target: Automation QA role in 8–10 months</span>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  document.querySelectorAll('.nav-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
+      btn.classList.add('active');
+      var target = document.getElementById('sec-' + btn.getAttribute('data-sec'));
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  window.save = function() {
+    var all = document.querySelectorAll('input[type=checkbox]');
+    var checked = document.querySelectorAll('input[type=checkbox]:checked');
+    var pct = all.length ? Math.round(checked.length / all.length * 100) : 0;
+    var fill = document.getElementById('prog-fill');
+    var lbl = document.getElementById('pct-lbl');
+    if (fill) fill.style.width = pct + '%';
+    if (lbl) lbl.textContent = pct + '%';
+    var state = {};
+    all.forEach(function(cb) { if (cb.id) state[cb.id] = cb.checked; });
+    try { localStorage.setItem('wife_sdet_plan', JSON.stringify(state)); } catch(e) {}
+  };
+
+  try {
+    var saved = JSON.parse(localStorage.getItem('wife_sdet_plan') || '{}');
+    Object.keys(saved).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.checked = saved[id];
+    });
+    window.save();
+  } catch(e) {}
+
+});
+</script>
+
+
+</body></html>
